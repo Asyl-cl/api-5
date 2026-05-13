@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naruto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+    <header class="p-6 text-center border-b border-orange-500">
+        <h1 class="text-4xl font-bold text-orange-500 uppercase tracking-widest">Naruto Films</h1>
+    </header>
+
+    <main class="container mx-auto p-6">
+        <div id="character-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <p class="text-gray-400 col-span-4 text-center">....</p>
+        </div>
+    </main>
+
+    <script>
+        const API_URL = 'https://api.jikan.moe/v4/anime?q=naruto&limit=20';
+
+        async function fetchCharacters() {
+            const response = await fetch(API_URL);
+            const data = await response.json();
+            displayCharacters(data.data);
+        }
+
+        function displayCharacters(items) {
+            const grid = document.getElementById('character-grid');
+            grid.innerHTML = items.map(anime => `
+                <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-orange-500 transition duration-300 shadow-lg">
+                    <img src="${anime.images.jpg.large_image_url}" 
+                         alt="${anime.title}" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h2 class="text-lg font-bold leading-tight">${anime.title}</h2>
+                        <p class="text-gray-400 text-sm mt-2"> ${anime.score ?? 'N/A'} &nbsp;|&nbsp; ${anime.episodes ?? '?'} эп.</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        fetchCharacters();
+    </script>
+</body>
+</html>
